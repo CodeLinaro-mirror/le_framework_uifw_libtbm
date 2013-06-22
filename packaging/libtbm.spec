@@ -1,8 +1,8 @@
 Name:           libtbm
 Version:        1.0.5
-Release:        2
+Release:        5
 License:        MIT
-Summary:        Tizen Buffer Manager Library
+Summary:        the library for Tizen Buffer Manager
 Group:          System/Libraries
 Source0:        %{name}-%{version}.tar.gz
 
@@ -10,18 +10,15 @@ BuildRequires:  pkgconfig(pthread-stubs)
 BuildRequires:  pkgconfig(libdrm)
 
 %description
-The library for Tizen Buffer Manager.
+Description: %{summary}
 
 %package devel
-Summary:        Tizen Buffer Manager Library - Development
+Summary:        the library for Tizen Buffer Manager
 Group:          Development/Libraries
-Requires:       libtbm = %{version}
-Requires:       pkgconfig(libdrm)
+Requires:       libdrm2
 
 %description devel
-The library for Tizen Buffer Manager.
-
-Development Files.
+the library for Tizen Buffer Manager
 
 %prep
 %setup -q
