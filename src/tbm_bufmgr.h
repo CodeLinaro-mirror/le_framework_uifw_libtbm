@@ -48,6 +48,9 @@ typedef struct _tbm_bo *tbm_bo;
 #define TBM_DEVICE_3D        3  /**< device type to get the 3D memory handle  */
 #define TBM_DEVICE_MM        4  /**< device type to get the multimedia handle */
 
+#define TBM_CACHE_INV            0x01
+#define TBM_CACHE_CLN            0x02
+
 /* TBM_OPTION */
 #define TBM_OPTION_READ      (1 << 0) /**< access option to read  */
 #define TBM_OPTION_WRITE     (1 << 1) /**< access option to write */
@@ -217,6 +220,14 @@ int tbm_bo_set_user_data    (tbm_bo bo, unsigned long key, void* data);
  * @return 1 if this function succeeds, otherwise 0.
  */
 int tbm_bo_get_user_data    (tbm_bo bo, unsigned long key, void** data);
+
+/**
+ * @brief flush the cache of the buffer object.
+ * @param[in] bo : the buffer object
+ * @param[in] flags : the flags of cache flush type
+ * @return 1 if this function succeeds, otherwise 0.
+ */
+int tbm_bo_cache_flush  (tbm_bo bo, int flags);
 
 #endif /* _TBM_BUFMGR_H_ */
 
